@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>سهرة — للأعضاء</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
+  <nav class="tabs">
+    <a id="tab0" href="index.html" class="on">الأعضاء</a>
+    <a id="tab1" href="panel.html?as=agent">الوكلاء</a>
+    <a id="tab2" href="panel.html?as=owner">المالك</a>
+  </nav>
   <h1>شحن رصيد سهرة</h1>
 
   <form id="login" class="card hidden">
@@ -29,7 +34,6 @@
   </section>
 
   <p id="msg" class="card hidden"></p>
-  <p class="muted" style="text-align:center"><a href="panel.html">دخول الوكلاء والمالك</a></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>

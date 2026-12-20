@@ -37,23 +37,33 @@ async function call(name, params) {
   return data;
 }
 
+// خانة «الوكلاء» وخانة «المالك» نفس الصفحة، وكل وحدة تعرض اللي يخصها
+const asOwner = new URLSearchParams(location.search).get('as') === 'owner';
+if (asOwner) {
+  $('heading').textContent = 'لوحة المالك';
+  $('tab1').classList.remove('on');
+  $('tab2').classList.add('on');
+}
+
 async function load() {
   const { data: s } = await db.auth.getSession();
   if (!s.session) return show(false);
   const me = await call('my_account');
   // المالك يتحدد بالسيرفر (مو بالرتبة): رتبة حسابه ممكن تكون غير admin
   const platform = await call('is_owner');
-  if (!platform && !['agent', 'admin', 'super'].includes(me.role)) {
-    await db.auth.signOut();
+  const owner = platform || me.role === 'admin';
+  const allowed = asOwner ? owner : platform || ['agent', 'admin', 'super'].includes(me.role);
+  // ما نطلّعه من حسابه: نفس الجلسة تخدم صفحة الأعضاء
+  if (!allowed) {
     show(false);
-    return say('هذي الصفحة للوكلاء والمالك فقط');
+    return say(asOwner ? 'هذي الخانة للمالك فقط' : 'هذي الخانة للوكلاء فقط');
   }
+  $('msg').classList.add('hidden');
   show(true);
   $('who').textContent = me.name + ' • ID ' + me.public_id;
   const w = await db.from('wallets').select('stock').eq('user_id', s.session.user.id).maybeSingle();
   $('stock').textContent = w.error ? '—' : fmt(w.data && w.data.stock);
-  const owner = platform || me.role === 'admin';
-  $('owner').classList.toggle('hidden', !owner);
+  $('owner').classList.toggle('hidden', !asOwner);
   me.id = s.session.user.id;
   self = me;
   await loadAgents();
@@ -89,7 +99,7 @@ async function loadAgents() {
     d.textContent = a.name + ' • ID ' + a.public_id;
     $('agents').append(d);
   }
-  const agent = self.role === 'agent';
+  const agent = !asOwner && self.role === 'agent';
   $('info').classList.toggle('hidden', !agent);
   // ما نمسح اللي دا يكتبه إذا انعاد التحميل بعد عملية شحن
   if (agent && !editing) {
