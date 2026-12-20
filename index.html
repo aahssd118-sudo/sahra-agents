@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>سهرة — للأعضاء</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>شحن رصيد سهرة</h1>
+
+  <form id="login" class="card hidden">
+    <h2>هذي الصفحة لأعضاء سهرة. سجل دخول بحسابك</h2>
+    <input id="email" type="email" placeholder="البريد الإلكتروني" required autocomplete="username">
+    <input id="password" type="password" placeholder="كلمة السر" required autocomplete="current-password">
+    <button>دخول</button>
+    <button type="button" id="google" class="plain">الدخول بحساب جوجل</button>
+  </form>
+
+  <section id="members" class="hidden">
+    <div class="card">
+      راسل أي وكيل، ادفع له، وهو يحوّل المجوهرات لحسابك. دز له <b>رقمك (ID)</b> من التطبيق.
+      <div class="muted">الوكلاء بالقائمة أدناه فقط هم المعتمدون. لا تدز كلمة سرك لأي أحد.</div>
+    </div>
+    <div id="list"></div>
+    <button id="logout" class="plain">خروج</button>
+  </section>
+
+  <p id="msg" class="card hidden"></p>
+  <p class="muted" style="text-align:center"><a href="panel.html">دخول الوكلاء والمالك</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="fields.js"></script>
+<script src="public.js"></script>
+</body>
+</html>

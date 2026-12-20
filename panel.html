@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>سهرة — لوحة الوكيل</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>لوحة الوكيل</h1>
+
+  <form id="login" class="card">
+    <h2>تسجيل الدخول بحساب سهرة</h2>
+    <input id="email" type="email" placeholder="البريد الإلكتروني" required autocomplete="username">
+    <input id="password" type="password" placeholder="كلمة السر" required autocomplete="current-password">
+    <button>دخول</button>
+  </form>
+
+  <section id="panel" class="hidden">
+    <div class="card row">
+      <div><div id="who"></div><div class="muted">رصيد المخزون: <b id="stock">…</b></div></div>
+      <button id="logout" class="plain">خروج</button>
+    </div>
+
+    <form id="send" class="card">
+      <h2>شحن عضو</h2>
+      <input id="to" inputmode="numeric" placeholder="رقم ID العضو" required>
+      <input id="amount" inputmode="numeric" placeholder="كمية المجوهرات" required>
+      <button>شحن</button>
+    </form>
+
+    <form id="info" class="card">
+      <h2 id="infoTitle">تفاصيلي</h2>
+      <div id="infoFields"></div>
+      <button>حفظ</button>
+    </form>
+
+    <div id="owner" class="hidden">
+      <form id="mint" class="card">
+        <h2>إضافة مخزون (المالك)</h2>
+        <input id="mintAmount" inputmode="numeric" placeholder="الكمية" required>
+        <button>إضافة</button>
+      </form>
+      <form id="role" class="card">
+        <h2>الوكلاء (المالك)</h2>
+        <input id="agentId" inputmode="numeric" placeholder="رقم ID العضو" required>
+        <button value="agent">إضافة وكيل</button>
+        <button value="member" class="plain">إلغاء وكالة</button>
+      </form>
+      <div class="card"><h2>الوكلاء الحاليون</h2><div id="agents"></div></div>
+    </div>
+  </section>
+  <p id="msg" class="card hidden"></p>
+  <p class="muted" style="text-align:center"><a href="index.html">صفحة الأعضاء</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="fields.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
