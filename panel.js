@@ -41,7 +41,9 @@ async function load() {
   const { data: s } = await db.auth.getSession();
   if (!s.session) return show(false);
   const me = await call('my_account');
-  if (!['agent', 'admin'].includes(me.role)) {
+  // المالك يتحدد بالسيرفر (مو بالرتبة): رتبة حسابه ممكن تكون غير admin
+  const platform = await call('is_owner');
+  if (!platform && !['agent', 'admin', 'super'].includes(me.role)) {
     await db.auth.signOut();
     show(false);
     return say('هذي الصفحة للوكلاء والمالك فقط');
@@ -50,7 +52,7 @@ async function load() {
   $('who').textContent = me.name + ' • ID ' + me.public_id;
   const w = await db.from('wallets').select('stock').eq('user_id', s.session.user.id).maybeSingle();
   $('stock').textContent = w.error ? '—' : fmt(w.data && w.data.stock);
-  const owner = me.role === 'admin';
+  const owner = platform || me.role === 'admin';
   $('owner').classList.toggle('hidden', !owner);
   me.id = s.session.user.id;
   self = me;
